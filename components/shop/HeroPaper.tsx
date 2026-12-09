@@ -319,7 +319,7 @@ function Scene() {
   return (
     <>
       <ambientLight intensity={0.32} />
-      <directionalLight ref={light} castShadow position={[-3, 8, 2.5]} intensity={3.1} color="#ffe2b8" shadow-mapSize={size.width < 768 ? [1024, 1024] : [2048, 2048]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={1} shadow-camera-far={22} shadow-bias={-0.0004} shadow-radius={6} />
+      <directionalLight ref={light} castShadow position={[-3, 8, 2.5]} intensity={3.1} color="#ffe2b8" shadow-mapSize={size.width < 768 ? [512, 512] : [1024, 1024]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={1} shadow-camera-far={22} shadow-bias={-0.0004} shadow-radius={6} />
       <directionalLight position={[6, 3, 4]} intensity={0.8} color="#6f9bff" />
       <pointLight position={[0, 2.4, 4]} intensity={6} color="#ffd9a0" distance={12} />
 
@@ -357,7 +357,7 @@ function Scene() {
 export default function HeroPaper({ active = true }: { active?: boolean }) {
   const small = typeof window !== "undefined" && window.innerWidth < 768;
   return (
-    <Canvas shadows frameloop={active ? "always" : "never"} dpr={small ? [1, 1.3] : [1, 1.6]} camera={{ position: [0, 11, 12], fov: 34 }} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} style={{ position: "absolute", inset: 0 }}>
+    <Canvas shadows frameloop={active ? "always" : "never"} dpr={small ? [1, 1.15] : [1, 1.35]} camera={{ position: [0, 11, 12], fov: 34 }} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} style={{ position: "absolute", inset: 0 }}>
       <color attach="background" args={["#0a0907"]} />
       <fog attach="fog" args={["#0a0907", 14, 34]} />
       <Scene />

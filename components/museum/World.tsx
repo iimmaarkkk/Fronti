@@ -1654,8 +1654,8 @@ export default function World() {
   const covered = useStage((s) => s.covered);
   const last = useRef<{ x: number; y: number } | null>(null);
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
-  const maxDpr = mobile ? 1.5 : 1.75;
-  const [dpr, setDpr] = useState(mobile ? 1.25 : 1.5);
+  const maxDpr = mobile ? 1.25 : 1.5;
+  const [dpr, setDpr] = useState(mobile ? 1 : 1.25);
   const home = path === "/museo" || path === "/";
   const plaza = false;
 

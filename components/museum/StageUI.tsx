@@ -55,10 +55,10 @@ export default function StageUI() {
     return () => clearTimeout(id);
   }, []);
 
-  // la intro empieza cuando el 3D ya compiló todo (mínimo 2,6 s de pantalla de entrada)
+  // la intro empieza cuando el 3D ya compiló todo (mínimo 1,3 s de pantalla de entrada)
   useEffect(() => {
     if (!worldReady) return;
-    const wait = Math.max(0, 2600 - (performance.now() - t0.current));
+    const wait = Math.max(0, 1300 - (performance.now() - t0.current));
     const id = setTimeout(() => setReady(true), wait);
     return () => clearTimeout(id);
   }, [worldReady]);
@@ -77,7 +77,7 @@ export default function StageUI() {
       const outside = false;
       // la tienda es una web a pantalla completa: entra directa, sin animación 3D
       if (location.pathname.startsWith("/tienda")) return toSite();
-      if (!reduce) stage.set({ phase: "intro", intro: "museum", introSpeed: 1, fromPlaza: false, introStart: performance.now() });
+      if (!reduce) stage.set({ phase: "intro", intro: "museum", introSpeed: 1.3, fromPlaza: false, introStart: performance.now() });
       else toSite();
     },
     [toSite],
@@ -93,7 +93,7 @@ export default function StageUI() {
     let raf = 0;
     let last = 0;
     const loop = (now: number) => {
-      if (now - last > 33) {
+      if (now - last > 50) {
         last = now;
         const s = introTime();
         setT(s);

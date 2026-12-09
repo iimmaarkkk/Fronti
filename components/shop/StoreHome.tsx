@@ -55,7 +55,6 @@ export default function StoreHome() {
         const o = 1 - sm(seg(p, 0.05, 0.22));
         photo.current.style.opacity = String(o);
         photo.current.style.transform = `scale(${1 + p * 0.5}) translate3d(0, ${p * -8}%, 0)`;
-        photo.current.style.filter = `blur(${seg(p, 0.04, 0.2) * 14}px)`;
       }
       if (copy.current) {
         copy.current.style.opacity = String(1 - seg(p, 0, 0.09));

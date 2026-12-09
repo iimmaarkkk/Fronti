@@ -31,7 +31,7 @@ export default function Gate() {
     let shown = -1;
     let idx = -1;
     const loop = (now: number) => {
-      const timeK = Math.min(1, (now - t0) / 2600);
+      const timeK = Math.min(1, (now - t0) / 1300);
       const cap = stage.get().worldReady ? 1 : 0.9;
       const target = Math.min(cap, 1 - Math.pow(1 - timeK, 2.2));
       cur += (target - cur) * 0.14;
@@ -56,7 +56,7 @@ export default function Gate() {
   const title = ["EL LÁPIZ", "ENDIAMANTAU"];
 
   return (
-    <motion.div key="gate" className="fixed inset-0 z-[100] h-dvh overflow-hidden bg-[#02040a] text-center" exit={{ opacity: 0, scale: 1.04, filter: "blur(10px)", transition: { duration: 1 } }}>
+    <motion.div key="gate" className="fixed inset-0 z-[100] h-dvh overflow-hidden bg-[#02040a] text-center" exit={{ opacity: 0, transition: { duration: 0.5 } }}>
       {/* resplandor que respira */}
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" animate={{ opacity: [0.7, 1, 0.7] }} transition={{ duration: 4, repeat: Infinity }} style={{ background: "radial-gradient(ellipse at 50% 44%, rgba(70,120,230,0.36), transparent 62%)" }} />
       {/* retícula tenue */}
@@ -70,13 +70,13 @@ export default function Gate() {
           <motion.circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#7fb8ff" strokeOpacity={0.22 - i * 0.04} strokeWidth="0.7" strokeDasharray={i === 1 ? "2 7" : i === 2 ? "30 14" : "none"} animate={{ rotate: i % 2 ? -360 : 360 }} transition={{ duration: 60 + i * 30, repeat: Infinity, ease: "linear" }} style={{ transformOrigin: "200px 200px" }} />
         ))}
         <g transform="translate(110 118) scale(1.8)" fill="none" stroke="#9cc8ff" strokeWidth="0.55" strokeLinejoin="round" opacity="0.55">
-          <motion.path d="M20 4h60l18 26-48 58L2 30z" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 3, ease: "easeInOut" }} />
-          <motion.path d="M2 30h96M36 30l14 58 14-58M20 4l16 26M80 4L64 30M36 30L50 4l14 26" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 3.4, delay: 0.5, ease: "easeInOut" }} />
+          <motion.path d="M20 4h60l18 26-48 58L2 30z" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: "easeInOut" }} />
+          <motion.path d="M2 30h96M36 30l14 58 14-58M20 4l16 26M80 4L64 30M36 30L50 4l14 26" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.8, delay: 0.3, ease: "easeInOut" }} />
         </g>
       </svg>
 
       {/* partículas */}
-      {Array.from({ length: 14 }, (_, i) => (
+      {Array.from({ length: 8 }, (_, i) => (
         <motion.span key={i} aria-hidden className="pointer-events-none absolute size-[3px] rounded-full bg-[#9cc8ff]" style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 100}%` }} animate={{ opacity: [0, 0.9, 0], y: [0, -34] }} transition={{ duration: 3 + (i % 5), repeat: Infinity, delay: (i % 9) * 0.5 }} />
       ))}
 
@@ -84,14 +84,14 @@ export default function Gate() {
         <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }} className="font-mono text-[0.62rem] uppercase tracking-[0.5em] text-gold sm:text-[0.7rem]">
           {t("Fronti presenta", "Fronti presents")}
         </motion.p>
-        <motion.p initial={{ opacity: 0, letterSpacing: "0.1em" }} animate={{ opacity: 1, letterSpacing: "0.3em" }} transition={{ duration: 1.8, delay: 0.7, ease: "easeOut" }} className="mt-5 pl-[0.3em] font-display text-[clamp(0.72rem,2.6vw,1.15rem)] font-medium uppercase text-champagne/80">
+        <motion.p initial={{ opacity: 0, letterSpacing: "0.1em" }} animate={{ opacity: 1, letterSpacing: "0.3em" }} transition={{ duration: 1.1, delay: 0.3, ease: "easeOut" }} className="mt-5 pl-[0.3em] font-display text-[clamp(0.72rem,2.6vw,1.15rem)] font-medium uppercase text-champagne/80">
           {t("Bienvenido a la experiencia", "Welcome to the experience")}
         </motion.p>
         <h1 className="mt-3 font-display text-[clamp(1.7rem,9vw,6.6rem)] font-medium uppercase leading-[0.95] tracking-[0.05em] sm:tracking-[0.16em]">
           {title.map((line, li) => (
             <span key={line} className="block">
               {line.split("").map((ch, i) => (
-                <motion.span key={i} initial={{ opacity: 0, y: 28, filter: "blur(12px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1, delay: 1.2 + li * 0.5 + i * 0.07, ease: [0.22, 1, 0.36, 1] }} className="-mt-[0.3em] inline-block bg-linear-to-b from-white via-champagne to-gold bg-clip-text pt-[0.3em] text-transparent">
+                <motion.span key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 + li * 0.25 + i * 0.035, ease: [0.22, 1, 0.36, 1] }} className="-mt-[0.3em] inline-block bg-linear-to-b from-white via-champagne to-gold bg-clip-text pt-[0.3em] text-transparent">
                   {ch === " " ? " " : ch}
                 </motion.span>
               ))}
@@ -101,9 +101,9 @@ export default function Gate() {
 
         {/* subrayado escrito a lápiz */}
         <svg viewBox="0 0 300 18" aria-hidden className="mt-3 h-4 w-[min(70vw,22rem)] overflow-visible">
-          <motion.path d="M4 11 C 40 3, 70 16, 110 8 S 190 4, 230 10 S 280 12, 296 6" fill="none" stroke="#9cc8ff" strokeWidth="1.6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 2.4, ease: "easeInOut" }} />
+          <motion.path d="M4 11 C 40 3, 70 16, 110 8 S 190 4, 230 10 S 280 12, 296 6" fill="none" stroke="#9cc8ff" strokeWidth="1.6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 1.1, ease: "easeInOut" }} />
         </svg>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 3 }} className="mt-4 font-serif text-[clamp(1rem,3vw,1.5rem)] italic text-ice/80">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.4 }} className="mt-4 font-serif text-[clamp(1rem,3vw,1.5rem)] italic text-ice/80">
           {t("Museo · Tienda", "Museum · Store")}
         </motion.p>
 

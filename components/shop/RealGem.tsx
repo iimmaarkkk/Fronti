@@ -31,8 +31,8 @@ function Gem() {
         temporalDistortion={0.05}
         backside
         backsideThickness={1.2}
-        samples={6}
-        resolution={384}
+        samples={3}
+        resolution={192}
         color="#d9ecff"
         attenuationColor="#b5d6ff"
         attenuationDistance={5}
@@ -47,8 +47,8 @@ function Gem() {
 export default function RealGem({ size = 170 }: { size?: number }) {
   return (
     <div aria-hidden style={{ width: size, height: size }} className="relative">
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0.2, 4.0], fov: 30 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} style={{ background: "transparent" }}>
-        <Environment resolution={256} frames={1}>
+      <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0.2, 4.0], fov: 30 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} style={{ background: "transparent" }}>
+        <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={6} position={[0, 5, 2]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} color="#ffffff" />
           <Lightformer form="rect" intensity={4} position={[-5, 1.5, 1]} rotation-y={Math.PI / 2} scale={[6, 1.2, 1]} color="#cfe6ff" />
           <Lightformer form="rect" intensity={4} position={[5, 1, -1]} rotation-y={-Math.PI / 2} scale={[6, 1.2, 1]} color="#ffe9c7" />
