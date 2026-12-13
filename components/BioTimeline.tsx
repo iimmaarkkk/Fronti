@@ -48,7 +48,7 @@ export function BioMain() {
       <div className="col-span-2 min-w-0 @lg:col-span-1 @lg:col-start-2">
         {/* estrecho: versión corta */}
         <p className="text-[0.82rem] leading-relaxed text-ice/75 @lg:hidden">
-          Rapero, cantante y compositor de Caguas. Le dicen <em className="font-serif text-base text-frost">El Lápiz Endiamantau</em>: cada barra sale afilada y convierte lo vivido en diamante. De <strong className="text-frost">Leche con Quik</strong> (2024) y el álbum debut de 2025 a<strong className="text-frost">EL DIAMOND FOREVER</strong> (26 temas), el EP <strong className="text-frost">IN GOD&apos;S HANDS</strong> y el remix de <strong className="text-frost">“Un Kiss”</strong> con Ozuna.
+          Rapero, cantante y compositor de Caguas. Le dicen <em className="font-serif text-base text-frost">El Lápiz Endiamantau</em>: cada barra sale afilada y convierte lo vivido en diamante. De <strong className="text-frost">Leche con Quik</strong> (2024) y el álbum debut de 2025 a{" "}<strong className="text-frost">EL DIAMOND FOREVER</strong> (26 temas), el EP <strong className="text-frost">IN GOD&apos;S HANDS</strong> y el remix de <strong className="text-frost">“Un Kiss”</strong> con Ozuna.
         </p>
         {/* ancho: biografía completa */}
         <div className="hidden space-y-3 text-[0.92rem] leading-relaxed text-ice/75 @lg:block">
@@ -56,7 +56,7 @@ export function BioMain() {
             Rafael Omar Madero —FRONTI— es rapero, cantante y compositor de Caguas, Puerto Rico. Le dicen <em className="font-serif text-lg text-frost">El Lápiz Endiamantau</em> porque cada barra sale afilada y convierte lo vivido en diamante.
           </p>
           <p>
-            Su primera canción en viralizarse fue <strong className="text-frost">Leche con Quik</strong>, en 2024. En 2025 soltó su primer álbum, <strong className="text-frost">El Lápiz Endiamantau</strong>, y su versión<strong className="text-frost">V2 Real Life Shit</strong>; ese año llegó <strong className="text-frost">El Diamond</strong>, que lo colocó entre los talentos emergentes de la música urbana en la isla.
+            Su primera canción en viralizarse fue <strong className="text-frost">Leche con Quik</strong>, en 2024. En 2025 soltó su primer álbum, <strong className="text-frost">El Lápiz Endiamantau</strong>, y su versión{" "}<strong className="text-frost">V2 Real Life Shit</strong>; ese año llegó <strong className="text-frost">El Diamond</strong>, que lo colocó entre los talentos emergentes de la música urbana en la isla.
           </p>
           <p>
             En 2026 sube de nivel: el remix de <strong className="text-frost">“Un Kiss”</strong> con Ozuna, <strong className="text-frost">EL DIAMOND FOREVER</strong> (26 temas), el EP <strong className="text-frost">IN GOD&apos;S HANDS</strong> y sencillos como MÁKINA, La Pureza o La Gerencia (Remix).
