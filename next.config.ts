@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  // metadatos siempre en el <head> (sin streaming): evita el aviso de hidratación "__next_metadata_boundary__" y los metadatos son estáticos
+  htmlLimitedBots: /.*/,
   // importa solo lo que se usa de estas librerías (menos JS en el primer arranque)
   experimental: { optimizePackageImports: ["framer-motion", "@react-three/drei"] },
   // una sola dirección: www -> frontiofficial.com (evita contenido duplicado)

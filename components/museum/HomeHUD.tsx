@@ -134,7 +134,7 @@ export default function HomeHUD() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="pointer-events-auto mt-5 [@media(max-height:520px)]:!mt-1 [@media(max-height:520px)]:!pt-1 flex items-center justify-between gap-4 border-t border-white/10 pt-4 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-white/40"
+              className="pointer-events-auto mt-5 [@media(max-height:520px)]:!mt-1 [@media(max-height:520px)]:!pt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/10 pt-4 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-white/40"
             >
               <span className="hidden sm:inline">© {new Date().getFullYear()} Fronti</span>
               <span className="flex items-center gap-1">
@@ -147,10 +147,9 @@ export default function HomeHUD() {
                   );
                 })}
               </span>
-              <span className="flex items-center gap-3">
+              <span className="flex w-full items-center justify-center gap-3 sm:w-auto">
                 <GuideLink className="hidden font-mono uppercase tracking-[0.22em] transition-colors hover:text-white sm:block" />
-                <span className="sm:hidden"><Credit compact /></span>
-                <span className="hidden sm:block"><Credit /></span>
+                <Credit />
               </span>
             </motion.div>
           </div>
